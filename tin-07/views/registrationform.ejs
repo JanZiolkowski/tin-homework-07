@@ -26,7 +26,7 @@
         <span class="error-display" id="birth_date_error"><%= errors.birth_date %></span>
         <label for="password" >Password:</label>
         <input type="password" name="password" id="password" placeholder="Password" class="<%= errors.password !=null ? 'current-error' : '' %>">
-        <span id="password_error" class="error-display"></span>
+        <span id="password_error" class="error-display"><%= errors.password %></span>
         <button name="input" type="submit" id="send"  >Register</button>
     </form>
 </main>

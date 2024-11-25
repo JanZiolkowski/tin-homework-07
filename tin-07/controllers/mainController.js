@@ -27,7 +27,7 @@ const showRegistrationForm = (req,res) =>{
         errors['email']="Please provide email in proper format!!";
         formPass=false;
     }else{
-        credentials['Email']=name;
+        credentials['Email']=email;
         errors['name']=null;
     }
 
@@ -55,22 +55,31 @@ const showRegistrationForm = (req,res) =>{
         errors['birth_date']=null;
     }
     if(!validate_password(password)){
-        errors['password']="Please provide pesel number containing 11 digits!";
+        errors['password']="Please input password, which has at least two capital letters, small letters, digits and total of 8 characters.";
         formPass=false;
     }else{
         credentials['Password']=password;
-        errors['pesel']=null;
+        errors['password']=null;
     }
 
 
     if(formPass){
-        res.body = {email,name,surname,birth_date,password}
-        res.render('credentials',{title: "Registration Credentials", header : "Description", credentails : {email,name,surname,birth_date,password}},);
+        //calculating the login
+
+        const login = calcLogin()
+        const credentials = {login,email,name,surname,birth_date,password}
+        res.render('credentials',{title: "Registration Credentials", header : "Description", credentails : {login,email,name,surname,birth_date,password}},);
     }else{
         res.render('registrationForm',{title: "Registration Form",header : "Fill out form:", errors : errors, credentials : credentials})
 }
 }
-
+function calcLogin(){
+    let login =""
+    for(let i=0;i<12;i++){
+        login += String.fromCharCode(Math.floor(Math.random()*(125-33)+33));
+    }
+    return login;
+}
 module.exports = {
     showPlainForm:showPlainRegistrationForm,
     showForm:showRegistrationForm
