@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/stylesheets/pagestyle.css" type="text/css">
+    <link rel="stylesheet" href="/stylesheets/form-style.css" type="text/css">
+    <script async src="/javascripts/frontendValidation.js" type="application/javascript"></script>
+</head>
+<body>
+<header><%= header %> :</header>
+<main>
+    <form method="post" action="/registerUser" >
+        <label for="email">Email:</label>
+        <input type="email" id="email" value="<%= credentials.Email %>" class="<%= errors.email !=null ? 'current-error' : '' %>">
+        <span class="error-display" id="email_error"><%= errors.email %></span>
+        <label for="name">Name:</label>
+        <input type = "text" name="name" id="name" value="<%= credentials.Name %>" class="<%= errors.name !=null ? 'current-error' : '' %>">
+        <span class="error-display" id="name_error"><%= errors.name %></span>
+        <label for="surname">Surname:</label>
+        <input type = "text" name="surname" id="surname" value="<%= credentials.Surname %>" class="<%= errors.surname !=null ? 'current-error' : '' %>">
+        <span class="error-display" id="surname_error"><%= errors.surname %></span>
+        <label for="birth_date">Birth Date:</label>
+        <input type = "date" name="birth_date" id="birth_date" value="<%= credentials.BirthDate %>" class="<%= errors.birth_date !=null ? 'current-error' : '' %>">
+        <span class="error-display" id="birth_date_error"><%= errors.birth_date %></span>
+        <label for="password" >Password:</label>
+        <input type="password" name="password" id="password" placeholder="Password" class="<%= errors.password !=null ? 'current-error' : '' %>">
+        <span id="initial_password_error" class="error-display"></span>
+        <button name="input" type="submit" id="send" onclick="return validate()">Register</button>
+        <span class="error-display"><%= Object.keys(errors).length > 0 ? 'There is an error in the addition form!' : ''%></span>
+    </form>
+</main>
+<footer><p>Copyright © Jan Ziółkowski All Rights Reserved</p></footer>
+</body>
+</html>
