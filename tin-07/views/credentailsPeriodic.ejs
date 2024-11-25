@@ -31,11 +31,9 @@
         <tr>
             <% for (var columnName in credentails){ %>
                 <td id="<%= columnName%>">
-                    <% if (columnName!=='password'){%>
+                    
                         <%= credentails[columnName] %>
-                    <%}else{%>
-                        <%= '*'.repeat(credentails[columnName].length) %>
-                    <%}%>
+
                 </td>
             <%}%>
         </tr>

@@ -138,7 +138,7 @@ const showFormPeriodical = (req,res) =>{
 }
 
 const showUpdate = (req,res) =>{
-    const {login,email,name,surname,birth_date,password} = req.credentials;
+    const {login,email,name,surname,birth_date,password} = req.body;
     const newSessionID = calcSessionID();
     const credentials = {login,email,name,surname,birth_date,password,newSessionID}
     res.render('credentailsPeriodic',{title: "Registration Credentials", header : "Description", credentails : credentials});
