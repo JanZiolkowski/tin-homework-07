@@ -1,6 +1,6 @@
 # Internet Technologies Homework 7
 This repository was made as a part of the TIN (Technologie internetu / Internet Technologie) course at [PJATK](https://pja.edu.pl).
-It covers 6th Task, which is fourth Task from the JavaScript and covers creating a backend JavaScript server using Node.js and Express framework, but also integrating using the database into application. The used database eninge is [SQLite](https://www.sqlite.org/index.html).
+It covers 7th Task, which is fifth Task from the JavaScript and covers creating a backend JavaScript server using Node.js and Express framework. The detailed  aspects of programming in this task are: validating both on frontend and backend, aynchronously querying data to backend with usage of Promises.
 
 Tutor site: [Emil Wcisło, Msc.](https://users.pja.edu.pl/~ewcislo/)
 
