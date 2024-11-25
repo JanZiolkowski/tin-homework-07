@@ -11,7 +11,7 @@
 <body>
 <header><%= header %> :</header>
 <main>
-    <form method="post" onsubmit="return validate_form()" action="/" >
+    <form method="post" onsubmit="return validate_form()" action=<%= path%>>
         <label for="email">Email:</label>
         <input type="text" name="email" id="email"  value="<%= credentials.Email %>" class="<%= errors.email !=null ? 'current-error' : '' %>">
         <span class="error-display" id="email_error"><%= errors.email %></span>

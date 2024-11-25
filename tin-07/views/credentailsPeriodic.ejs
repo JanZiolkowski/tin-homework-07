@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/stylesheets/pagestyle.css" type="text/css">
+    <link rel="stylesheet" href="/stylesheets/main-table.css" type="text/css">
+    <script async src="/javascripts/fetchingScript.js" type="application/javascript"></script>
+</head>
+<body>
+<header>
+    <%= header%>
+</header>
+<main>
+    <table>
+        <thead>
+        <tr>
+            <% for (var columnName in credentails){ %>
+                <th>
+                    <% if (columnName!=='birth_date'){%>
+                        <%= columnName.slice(0,1).toUpperCase() + columnName.slice(1) %>
+                    <%}else{%>
+                        <%= 'Birth Date' %>
+                    <%}%>
+
+                </th>
+            <%}%>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <% for (var columnName in credentails){ %>
+                <td id="<%= columnName%>">
+                    <% if (columnName!=='password'){%>
+                        <%= credentails[columnName] %>
+                    <%}else{%>
+                        <%= '*'.repeat(credentails[columnName].length) %>
+                    <%}%>
+                </td>
+            <%}%>
+        </tr>
+        </tbody>
+    </table>
+</main>
+<footer>&copy; Jan Ziółkowski All Rights Reserved</footer>
+</body>
